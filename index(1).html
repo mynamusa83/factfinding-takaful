@@ -1,0 +1,455 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<h2 class="sr-only">Template fact-finding takaful (versi mesra prospek) - skor risiko lapse dikira secara dalaman untuk agent</h2>
+<style>
+  * { box-sizing: border-box; }
+  body, div { font-family: var(--font-sans); }
+  .wrap { padding: 1.5rem 0; }
+  .intro-text {
+    font-size: 13px; line-height: 1.6; color: var(--color-text-secondary);
+    margin: 0 0 1.25rem;
+  }
+  .client-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 16px;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--color-text-secondary); margin: 0 0 12px;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .field-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-label { font-size: 11px; color: var(--color-text-secondary); }
+  input[type=text], input[type=date], select, textarea {
+    width: 100%; font-size: 13px;
+  }
+  textarea { resize: vertical; min-height: 56px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--color-text-secondary); margin: 0 0 8px; padding-left: 2px;
+  }
+  .q-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .q-item {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .q-item:last-child { border-bottom: none; }
+  .q-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .q-num {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500;
+    background: #E1F5EE; color: #0F6E56; flex-shrink: 0; margin-top: 1px;
+  }
+  .q-text { font-size: 13px; font-weight: 500; color: var(--color-text-primary); line-height: 1.5; margin: 0; flex: 1; }
+  .q-radio { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; padding-left: 32px; }
+  .radio-btn {
+    display: flex; align-items: center; gap: 5px; cursor: pointer;
+    font-size: 12px; color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 4px 10px;
+    user-select: none; transition: background 0.1s, border-color 0.1s;
+  }
+  .radio-btn input[type=radio] { display: none; }
+  /* Neutral selected style only - no red/amber/green shown to prospek */
+  .radio-btn.selected { background: #E4EEFB; border-color: #6FA3E0; color: #1A4A80; font-weight: 500; }
+  .q-note-input { padding-left: 32px; }
+  .q-note-input textarea { font-size: 12px; min-height: 40px; }
+
+  .agent-toggle-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .agent-panel {
+    border: 1px dashed var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px 16px 4px;
+    margin-bottom: 1.25rem;
+    background: var(--color-background-secondary);
+  }
+  .agent-panel-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #854F0B; margin: 0 0 12px; display: flex; align-items: center; gap: 6px;
+  }
+
+  .score-card {
+    background: var(--color-background-primary);
+    border-radius: var(--border-radius-lg);
+    padding: 16px;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .score-main { flex: 1; min-width: 180px; }
+  .score-label { font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .score-val { font-size: 28px; font-weight: 500; color: var(--color-text-primary); }
+  .score-desc { font-size: 13px; margin-top: 4px; font-weight: 500; }
+  .score-bars { flex: 2; min-width: 200px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .bar-label { font-size: 11px; color: var(--color-text-secondary); min-width: 80px; }
+  .bar-track { flex: 1; height: 6px; background: var(--color-border-tertiary); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+  .verdict-box {
+    border-radius: var(--border-radius-lg);
+    padding: 12px 16px;
+    font-size: 13px; line-height: 1.6;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid;
+  }
+  .verdict-green { background: #E1F5EE; border-color: #1D9E75; color: #085041; }
+  .verdict-amber { background: #FAEEDA; border-color: #EF9F27; color: #633806; }
+  .verdict-red { background: #FCEBEB; border-color: #E24B4A; color: #791F1F; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
+
+  @media (max-width: 480px) {
+    .field-row, .field-row.three { grid-template-columns: 1fr; }
+    .q-radio { padding-left: 0; }
+    .q-note-input { padding-left: 0; }
+    .radio-btn { font-size: 13px; padding: 6px 12px; }
+    button { width: 100%; }
+  }
+</style>
+
+<div class="wrap">
+
+  <p class="intro-text">Beberapa soalan ringkas ni untuk saya faham keperluan awak dengan lebih jelas, supaya plan yang saya cadangkan nanti memang sesuai dengan situasi awak - bukan sekadar "one size fits all". Jawab ikut apa yang paling betul untuk awak sekarang, tak ada jawapan salah 🙂</p>
+
+  <div class="client-card">
+    <p class="card-title">Maklumat asas</p>
+    <div class="field-row">
+      <div class="field-group">
+        <span class="field-label">Nama penuh</span>
+        <input type="text" id="f-nama" placeholder="cth: Ahmad bin Razali">
+      </div>
+      <div class="field-group">
+        <span class="field-label">Tarikh sesi</span>
+        <input type="date" id="f-tarikh">
+      </div>
+    </div>
+    <div class="field-row three">
+      <div class="field-group">
+        <span class="field-label">Umur</span>
+        <input type="text" id="f-umur" placeholder="cth: 32">
+      </div>
+      <div class="field-group">
+        <span class="field-label">Pekerjaan</span>
+        <input type="text" id="f-kerja" placeholder="cth: Guru">
+      </div>
+      <div class="field-group">
+        <span class="field-label">Status perkahwinan</span>
+        <select id="f-status">
+          <option value="">- pilih -</option>
+          <option>Bujang</option>
+          <option>Berkahwin</option>
+          <option>Berkahwin & ada anak</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">A - Keutamaan awak</p>
+  <div class="q-card">
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">1</span>
+        <p class="q-text">Bila masa yang paling sesuai untuk awak mula fikirkan perlindungan diri/keluarga?</p>
+      </div>
+      <div class="q-radio" id="r1">
+        <label class="radio-btn"><input type="radio" name="q1" value="ok"> Segera / bulan ni</label>
+        <label class="radio-btn"><input type="radio" name="q1" value="warn"> Dalam 1-3 bulan lagi</label>
+        <label class="radio-btn"><input type="radio" name="q1" value="bad"> Belum pasti lagi</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sesuatu? (pilihan)"></textarea></div>
+    </div>
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">2</span>
+        <p class="q-text">Dalam senarai keutamaan kewangan awak sekarang, di mana kedudukan perlindungan/takaful?</p>
+      </div>
+      <div class="q-radio" id="r2">
+        <label class="radio-btn"><input type="radio" name="q2" value="ok"> Keutamaan utama</label>
+        <label class="radio-btn"><input type="radio" name="q2" value="warn"> Penting, tapi belum utama</label>
+        <label class="radio-btn"><input type="radio" name="q2" value="bad"> Belum fikir lagi setakat ni</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sesuatu? (pilihan)"></textarea></div>
+    </div>
+  </div>
+
+  <p class="section-label">B - Kewangan & bajet</p>
+  <div class="q-card">
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">3</span>
+        <p class="q-text">Adakah awak sudah ada peruntukan bulanan untuk simpanan atau perlindungan?</p>
+      </div>
+      <div class="q-radio" id="r3">
+        <label class="radio-btn"><input type="radio" name="q3" value="ok"> Ya, ada jumlah tetap</label>
+        <label class="radio-btn"><input type="radio" name="q3" value="warn"> Ada sikit-sikit je</label>
+        <label class="radio-btn"><input type="radio" name="q3" value="bad"> Belum pernah fikir pasal ni</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi jumlah / sesuatu? (pilihan)"></textarea></div>
+    </div>
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">4</span>
+        <p class="q-text">Ada komitmen bulanan lain yang perlu awak fikirkan? (contoh: pinjaman, PTPTN)</p>
+      </div>
+      <div class="q-radio" id="r4">
+        <label class="radio-btn"><input type="radio" name="q4" value="ok"> Ada, tapi terkawal</label>
+        <label class="radio-btn"><input type="radio" name="q4" value="warn"> Agak berat sikit</label>
+        <label class="radio-btn"><input type="radio" name="q4" value="bad"> Sangat berat sekarang</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sesuatu? (pilihan)"></textarea></div>
+    </div>
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">5</span>
+        <p class="q-text">Kalau ada hal tak dijangka bulan depan, ada simpanan kecemasan untuk cover?</p>
+      </div>
+      <div class="q-radio" id="r5">
+        <label class="radio-btn"><input type="radio" name="q5" value="ok"> Ya, lebih 3 bulan perbelanjaan</label>
+        <label class="radio-btn"><input type="radio" name="q5" value="warn"> Ada sikit je</label>
+        <label class="radio-btn"><input type="radio" name="q5" value="bad"> Tiada langsung</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sesuatu? (pilihan)"></textarea></div>
+    </div>
+  </div>
+
+  <p class="section-label">C - Pengalaman dulu</p>
+  <div class="q-card">
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">6</span>
+        <p class="q-text">Pernah ada polisi/takaful sebelum ni? Kalau ada, masih aktif?</p>
+      </div>
+      <div class="q-radio" id="r6">
+        <label class="radio-btn"><input type="radio" name="q6" value="ok"> Ada & masih aktif</label>
+        <label class="radio-btn"><input type="radio" name="q6" value="warn"> Pernah ada, dah terhenti</label>
+        <label class="radio-btn"><input type="radio" name="q6" value="bad"> Tak pernah ada</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sebabnya / sesuatu? (pilihan)"></textarea></div>
+    </div>
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">7</span>
+        <p class="q-text">Ada apa-apa yang awak kurang pasti atau nak tanya pasal takaful?</p>
+      </div>
+      <div class="q-radio" id="r7">
+        <label class="radio-btn"><input type="radio" name="q7" value="ok"> Tiada, saya faham dengan baik</label>
+        <label class="radio-btn"><input type="radio" name="q7" value="warn"> Ada sikit nak faham lagi</label>
+        <label class="radio-btn"><input type="radio" name="q7" value="bad"> Ada banyak soalan / kurang jelas</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Apa soalan awak? (pilihan)"></textarea></div>
+    </div>
+  </div>
+
+  <p class="section-label">D - Keluarga & tanggungan</p>
+  <div class="q-card">
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">8</span>
+        <p class="q-text">Siapa yang bergantung pada awak dari segi kewangan?</p>
+      </div>
+      <div class="q-radio" id="r8">
+        <label class="radio-btn"><input type="radio" name="q8" value="ok"> Ramai (pasangan + anak)</label>
+        <label class="radio-btn"><input type="radio" name="q8" value="warn"> 1-2 orang</label>
+        <label class="radio-btn"><input type="radio" name="q8" value="bad"> Tiada tanggungan setakat ni</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sesuatu? (pilihan)"></textarea></div>
+    </div>
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">9</span>
+        <p class="q-text">Kalau awak tak boleh kerja selama 6 bulan, siapa akan cover perbelanjaan keluarga?</p>
+      </div>
+      <div class="q-radio" id="r9">
+        <label class="radio-btn"><input type="radio" name="q9" value="ok"> Ada backup yang jelas</label>
+        <label class="radio-btn"><input type="radio" name="q9" value="warn"> Ada sikit sahaja</label>
+        <label class="radio-btn"><input type="radio" name="q9" value="bad"> Tiada backup</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sesuatu? (pilihan)"></textarea></div>
+    </div>
+  </div>
+
+  <p class="section-label">E - Langkah seterusnya</p>
+  <div class="q-card">
+    <div class="q-item">
+      <div class="q-top">
+        <span class="q-num">10</span>
+        <p class="q-text">Kalau kita jumpa plan yang sesuai hari ni, awak rasa awak dah bersedia untuk teruskan?</p>
+      </div>
+      <div class="q-radio" id="r10">
+        <label class="radio-btn"><input type="radio" name="q10" value="ok"> Ya, saya dah bersedia</label>
+        <label class="radio-btn"><input type="radio" name="q10" value="warn"> Nak fikir dulu</label>
+        <label class="radio-btn"><input type="radio" name="q10" value="bad"> Belum bersedia setakat ni</label>
+      </div>
+      <div class="q-note-input"><textarea placeholder="Nak kongsi sesuatu? (pilihan)"></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button onclick="hantarJawapan()">Hantar jawapan</button>
+    <button onclick="resetForm()">Reset borang</button>
+  </div>
+
+  <div class="agent-panel" id="agent-panel" style="display:none;">
+    <p class="agent-panel-label">🔒 Untuk agent sahaja - bukan untuk dipaparkan pada prospek</p>
+
+    <div class="score-card" id="score-card">
+      <div class="score-main">
+        <p class="score-label">Skor risiko lapse</p>
+        <div class="score-val" id="score-val">-</div>
+        <div class="score-desc" id="score-desc" style="color: var(--color-text-secondary);">-</div>
+      </div>
+      <div class="score-bars">
+        <div class="bar-row">
+          <span class="bar-label" style="font-size:11px;">Hijau (selamat)</span>
+          <div class="bar-track"><div class="bar-fill" id="bar-ok" style="width:0%;background:#1D9E75;"></div></div>
+          <span style="font-size:11px;color:var(--color-text-secondary);min-width:24px;" id="ct-ok">0</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label" style="font-size:11px;">Kuning (awas)</span>
+          <div class="bar-track"><div class="bar-fill" id="bar-warn" style="width:0%;background:#EF9F27;"></div></div>
+          <span style="font-size:11px;color:var(--color-text-secondary);min-width:24px;" id="ct-warn">0</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label" style="font-size:11px;">Merah (risiko)</span>
+          <div class="bar-track"><div class="bar-fill" id="bar-bad" style="width:0%;background:#E24B4A;"></div></div>
+          <span style="font-size:11px;color:var(--color-text-secondary);min-width:24px;" id="ct-bad">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict-box verdict-green" id="verdict" style="display:none;"></div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.q-radio').forEach(function(group) {
+    group.querySelectorAll('.radio-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        group.querySelectorAll('.radio-btn').forEach(function(b) {
+          b.classList.remove('selected');
+        });
+        btn.querySelector('input').checked = true;
+        btn.classList.add('selected');
+      });
+    });
+  });
+
+  // GANTI URL DI BAWAH DENGAN "Web app URL" dari deployment Apps Script awak
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwL9N7XL0SnVI_o4qvZ4ZyzzDqwXJhiE0YbMl3QjPhppgQ7WRdvEK6wxXDA8fF7j6Zc8Q/exec";
+
+  function hantarJawapan() {
+    var ok=0, warn=0, bad=0, answered=0;
+    for(var i=1;i<=10;i++){
+      var sel = document.querySelector('input[name="q'+i+'"]:checked');
+      if(sel){
+        answered++;
+        if(sel.value==='ok') ok++;
+        else if(sel.value==='warn') warn++;
+        else bad++;
+      }
+    }
+    if(answered===0){
+      alert('Sila jawab sekurang-kurangnya satu soalan dahulu.');
+      return;
+    }
+
+    document.getElementById('agent-panel').style.display = 'block';
+
+    document.getElementById('ct-ok').textContent = ok;
+    document.getElementById('ct-warn').textContent = warn;
+    document.getElementById('ct-bad').textContent = bad;
+    document.getElementById('bar-ok').style.width = Math.round((ok/answered)*100)+'%';
+    document.getElementById('bar-warn').style.width = Math.round((warn/answered)*100)+'%';
+    document.getElementById('bar-bad').style.width = Math.round((bad/answered)*100)+'%';
+
+    var skor = Math.round((ok/answered)*100);
+    document.getElementById('score-val').textContent = skor+'%';
+
+    var v = document.getElementById('verdict');
+    v.style.display = 'block';
+    if(bad >= 3) {
+      document.getElementById('score-desc').textContent = 'Risiko lapse TINGGI';
+      document.getElementById('score-desc').style.color = '#A32D2D';
+      v.className = 'verdict-box verdict-red';
+      v.innerHTML = '<strong>Cadangan:</strong> Jangan rush close. Educate dulu dan cadangkan plan premium rendah. Set follow-up dalam 4-6 minggu dan kawal jangkaan klien dari awal.';
+    } else if(bad >= 1 || warn >= 3) {
+      document.getElementById('score-desc').textContent = 'Risiko lapse SEDERHANA';
+      document.getElementById('score-desc').style.color = '#854F0B';
+      v.className = 'verdict-box verdict-amber';
+      v.innerHTML = '<strong>Cadangan:</strong> Proceed dengan berhati-hati. Pilih plan yang premium berpatutan dengan bajet sebenar klien. Buat nurturing 2-3 kali sebelum close dan pastikan klien faham kepentingan konsisten.';
+    } else {
+      document.getElementById('score-desc').textContent = 'Risiko lapse RENDAH';
+      document.getElementById('score-desc').style.color = '#0F6E56';
+      v.className = 'verdict-box verdict-green';
+      v.innerHTML = '<strong>Cadangan:</strong> Klien ini berpotensi tinggi dan komited. Proceed propose plan yang sesuai dengan keperluan dan bajet. Boleh cadangkan plan komprehensif.';
+    }
+
+    hantarKeSheet(skor, document.getElementById('score-desc').textContent);
+  }
+
+  function labelJawapan(radioEl) {
+    if (!radioEl) return "";
+    return radioEl.closest('.radio-btn').textContent.trim();
+  }
+
+  function hantarKeSheet(skor, tahapRisiko) {
+    if (!SCRIPT_URL || SCRIPT_URL.indexOf('TAMPAL_URL') === 0) {
+      console.warn('SCRIPT_URL belum ditetapkan - data tidak dihantar ke Google Sheet.');
+      return;
+    }
+    var payload = {
+      nama: document.getElementById('f-nama').value,
+      tarikh: document.getElementById('f-tarikh').value,
+      umur: document.getElementById('f-umur').value,
+      kerja: document.getElementById('f-kerja').value,
+      status: document.getElementById('f-status').value,
+      skor: skor,
+      tahapRisiko: tahapRisiko
+    };
+    for (var i = 1; i <= 10; i++) {
+      var sel = document.querySelector('input[name="q' + i + '"]:checked');
+      payload['q' + i] = labelJawapan(sel);
+      var noteEl = document.querySelector('#r' + i).closest('.q-item').querySelector('textarea');
+      payload['nota' + i] = noteEl ? noteEl.value : '';
+    }
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    }).catch(function(err) {
+      console.error('Gagal hantar ke Google Sheet:', err);
+    });
+  }
+
+  function resetForm() {
+    document.querySelectorAll('input[type=text], input[type=date], textarea').forEach(function(el){ el.value=''; });
+    document.querySelectorAll('select').forEach(function(el){ el.selectedIndex=0; });
+    document.querySelectorAll('input[type=radio]').forEach(function(el){ el.checked=false; });
+    document.querySelectorAll('.radio-btn').forEach(function(btn){ btn.classList.remove('selected'); });
+    document.getElementById('score-val').textContent='-';
+    document.getElementById('score-desc').textContent='-';
+    document.getElementById('score-desc').style.color='var(--color-text-secondary);';
+    ['bar-ok','bar-warn','bar-bad'].forEach(function(id){ document.getElementById(id).style.width='0%'; });
+    ['ct-ok','ct-warn','ct-bad'].forEach(function(id){ document.getElementById(id).textContent='0'; });
+    document.getElementById('verdict').style.display='none';
+    document.getElementById('agent-panel').style.display='none';
+  }
+</script>
